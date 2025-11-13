@@ -1,0 +1,24 @@
+{
+    "configurations": [
+        {
+            "type": "swift",
+            "request": "launch",
+            "args": [],
+            "cwd": "${workspaceFolder:NeoChess}/ChessKitTestProject",
+            "name": "Debug ChessKitTest (ChessKitTestProject)",
+            "target": "ChessKitTest",
+            "configuration": "debug",
+            "preLaunchTask": "swift: Build Debug ChessKitTest (ChessKitTestProject)"
+        },
+        {
+            "type": "swift",
+            "request": "launch",
+            "args": [],
+            "cwd": "${workspaceFolder:NeoChess}/ChessKitTestProject",
+            "name": "Release ChessKitTest (ChessKitTestProject)",
+            "target": "ChessKitTest",
+            "configuration": "release",
+            "preLaunchTask": "swift: Build Release ChessKitTest (ChessKitTestProject)"
+        }
+    ]
+}

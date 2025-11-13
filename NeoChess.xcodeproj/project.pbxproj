@@ -1,0 +1,579 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		138B69272EBA774F00E1DEDB /* FirebaseAuth in Frameworks */ = {isa = PBXBuildFile; productRef = 138B69262EBA774F00E1DEDB /* FirebaseAuth */; };
+		138B69292EBA774F00E1DEDB /* FirebaseCore in Frameworks */ = {isa = PBXBuildFile; productRef = 138B69282EBA774F00E1DEDB /* FirebaseCore */; };
+		138B692B2EBA774F00E1DEDB /* FirebaseFirestore in Frameworks */ = {isa = PBXBuildFile; productRef = 138B692A2EBA774F00E1DEDB /* FirebaseFirestore */; };
+		13DCFEA22EBA7EFD00317405 /* GoogleSignIn in Frameworks */ = {isa = PBXBuildFile; productRef = 13DCFEA12EBA7EFD00317405 /* GoogleSignIn */; };
+		13DCFEA42EBA7EFD00317405 /* GoogleSignInSwift in Frameworks */ = {isa = PBXBuildFile; productRef = 13DCFEA32EBA7EFD00317405 /* GoogleSignInSwift */; };
+		13DCFF992EBDFCB200317405 /* ChessboardKit in Frameworks */ = {isa = PBXBuildFile; productRef = 13DCFF982EBDFCB200317405 /* ChessboardKit */; };
+		13E41E0A2EBFFB2400C8A585 /* Neumorphic in Frameworks */ = {isa = PBXBuildFile; productRef = 13E41E092EBFFB2400C8A585 /* Neumorphic */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		1394AF782EC5E9CE001C0244 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 138B68B02EBA6AE000E1DEDB /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 138B68B72EBA6AE000E1DEDB;
+			remoteInfo = NeoChess;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		138B68B82EBA6AE000E1DEDB /* NeoChess.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = NeoChess.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		1394AF742EC5E9CE001C0244 /* NeoChessTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = NeoChessTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		13DCFEAE2EBA826100317405 /* Exceptions for "NeoChess" folder in "NeoChess" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = 138B68B72EBA6AE000E1DEDB /* NeoChess */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		138B68BA2EBA6AE000E1DEDB /* NeoChess */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				13DCFEAE2EBA826100317405 /* Exceptions for "NeoChess" folder in "NeoChess" target */,
+			);
+			path = NeoChess;
+			sourceTree = "<group>";
+		};
+		1394AF752EC5E9CE001C0244 /* NeoChessTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = NeoChessTests;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		138B68B52EBA6AE000E1DEDB /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				13DCFEA42EBA7EFD00317405 /* GoogleSignInSwift in Frameworks */,
+				13DCFF992EBDFCB200317405 /* ChessboardKit in Frameworks */,
+				138B69292EBA774F00E1DEDB /* FirebaseCore in Frameworks */,
+				13DCFEA22EBA7EFD00317405 /* GoogleSignIn in Frameworks */,
+				13E41E0A2EBFFB2400C8A585 /* Neumorphic in Frameworks */,
+				138B69272EBA774F00E1DEDB /* FirebaseAuth in Frameworks */,
+				138B692B2EBA774F00E1DEDB /* FirebaseFirestore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		1394AF712EC5E9CE001C0244 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		138B68AF2EBA6AE000E1DEDB = {
+			isa = PBXGroup;
+			children = (
+				138B68BA2EBA6AE000E1DEDB /* NeoChess */,
+				1394AF752EC5E9CE001C0244 /* NeoChessTests */,
+				138B68B92EBA6AE000E1DEDB /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		138B68B92EBA6AE000E1DEDB /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				138B68B82EBA6AE000E1DEDB /* NeoChess.app */,
+				1394AF742EC5E9CE001C0244 /* NeoChessTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		138B68B72EBA6AE000E1DEDB /* NeoChess */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 138B68C32EBA6AE100E1DEDB /* Build configuration list for PBXNativeTarget "NeoChess" */;
+			buildPhases = (
+				138B68B42EBA6AE000E1DEDB /* Sources */,
+				138B68B52EBA6AE000E1DEDB /* Frameworks */,
+				138B68B62EBA6AE000E1DEDB /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				138B68BA2EBA6AE000E1DEDB /* NeoChess */,
+			);
+			name = NeoChess;
+			packageProductDependencies = (
+				138B69262EBA774F00E1DEDB /* FirebaseAuth */,
+				138B69282EBA774F00E1DEDB /* FirebaseCore */,
+				138B692A2EBA774F00E1DEDB /* FirebaseFirestore */,
+				13DCFEA12EBA7EFD00317405 /* GoogleSignIn */,
+				13DCFEA32EBA7EFD00317405 /* GoogleSignInSwift */,
+				13DCFF982EBDFCB200317405 /* ChessboardKit */,
+				13E41E092EBFFB2400C8A585 /* Neumorphic */,
+			);
+			productName = NeoChess;
+			productReference = 138B68B82EBA6AE000E1DEDB /* NeoChess.app */;
+			productType = "com.apple.product-type.application";
+		};
+		1394AF732EC5E9CE001C0244 /* NeoChessTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 1394AF7A2EC5E9CE001C0244 /* Build configuration list for PBXNativeTarget "NeoChessTests" */;
+			buildPhases = (
+				1394AF702EC5E9CE001C0244 /* Sources */,
+				1394AF712EC5E9CE001C0244 /* Frameworks */,
+				1394AF722EC5E9CE001C0244 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				1394AF792EC5E9CE001C0244 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				1394AF752EC5E9CE001C0244 /* NeoChessTests */,
+			);
+			name = NeoChessTests;
+			packageProductDependencies = (
+			);
+			productName = NeoChessTests;
+			productReference = 1394AF742EC5E9CE001C0244 /* NeoChessTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		138B68B02EBA6AE000E1DEDB /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2600;
+				LastUpgradeCheck = 2600;
+				TargetAttributes = {
+					138B68B72EBA6AE000E1DEDB = {
+						CreatedOnToolsVersion = 26.0.1;
+					};
+					1394AF732EC5E9CE001C0244 = {
+						CreatedOnToolsVersion = 26.0.1;
+						TestTargetID = 138B68B72EBA6AE000E1DEDB;
+					};
+				};
+			};
+			buildConfigurationList = 138B68B32EBA6AE000E1DEDB /* Build configuration list for PBXProject "NeoChess" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 138B68AF2EBA6AE000E1DEDB;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				138B69252EBA774F00E1DEDB /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
+				13DCFEA02EBA7EFD00317405 /* XCRemoteSwiftPackageReference "GoogleSignIn-iOS" */,
+				13DCFF972EBDFCB200317405 /* XCRemoteSwiftPackageReference "ChessboardKit" */,
+				13E41E082EBFFB2400C8A585 /* XCRemoteSwiftPackageReference "neumorphic" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 138B68B92EBA6AE000E1DEDB /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				138B68B72EBA6AE000E1DEDB /* NeoChess */,
+				1394AF732EC5E9CE001C0244 /* NeoChessTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		138B68B62EBA6AE000E1DEDB /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		1394AF722EC5E9CE001C0244 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		138B68B42EBA6AE000E1DEDB /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		1394AF702EC5E9CE001C0244 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		1394AF792EC5E9CE001C0244 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 138B68B72EBA6AE000E1DEDB /* NeoChess */;
+			targetProxy = 1394AF782EC5E9CE001C0244 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		138B68C12EBA6AE100E1DEDB /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		138B68C22EBA6AE100E1DEDB /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		138B68C42EBA6AE100E1DEDB /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = DZ5Q67NB9G;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = NeoChess/Info.plist;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.FrancescoAlbano.NeoChess;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		138B68C52EBA6AE100E1DEDB /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = DZ5Q67NB9G;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = NeoChess/Info.plist;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.FrancescoAlbano.NeoChess;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		1394AF7B2EC5E9CE001C0244 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = DZ5Q67NB9G;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.FrancescoAlbano.NeoChessTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/NeoChess.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/NeoChess";
+			};
+			name = Debug;
+		};
+		1394AF7C2EC5E9CE001C0244 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = DZ5Q67NB9G;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.FrancescoAlbano.NeoChessTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/NeoChess.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/NeoChess";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		138B68B32EBA6AE000E1DEDB /* Build configuration list for PBXProject "NeoChess" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				138B68C12EBA6AE100E1DEDB /* Debug */,
+				138B68C22EBA6AE100E1DEDB /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		138B68C32EBA6AE100E1DEDB /* Build configuration list for PBXNativeTarget "NeoChess" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				138B68C42EBA6AE100E1DEDB /* Debug */,
+				138B68C52EBA6AE100E1DEDB /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		1394AF7A2EC5E9CE001C0244 /* Build configuration list for PBXNativeTarget "NeoChessTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				1394AF7B2EC5E9CE001C0244 /* Debug */,
+				1394AF7C2EC5E9CE001C0244 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		138B69252EBA774F00E1DEDB /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/firebase/firebase-ios-sdk";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 12.5.0;
+			};
+		};
+		13DCFEA02EBA7EFD00317405 /* XCRemoteSwiftPackageReference "GoogleSignIn-iOS" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/google/GoogleSignIn-iOS";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 9.0.0;
+			};
+		};
+		13DCFF972EBDFCB200317405 /* XCRemoteSwiftPackageReference "ChessboardKit" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/rohanrhu/ChessboardKit";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 1.1.0;
+			};
+		};
+		13E41E082EBFFB2400C8A585 /* XCRemoteSwiftPackageReference "neumorphic" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/costachung/neumorphic/";
+			requirement = {
+				branch = master;
+				kind = branch;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		138B69262EBA774F00E1DEDB /* FirebaseAuth */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 138B69252EBA774F00E1DEDB /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseAuth;
+		};
+		138B69282EBA774F00E1DEDB /* FirebaseCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 138B69252EBA774F00E1DEDB /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseCore;
+		};
+		138B692A2EBA774F00E1DEDB /* FirebaseFirestore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 138B69252EBA774F00E1DEDB /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseFirestore;
+		};
+		13DCFEA12EBA7EFD00317405 /* GoogleSignIn */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 13DCFEA02EBA7EFD00317405 /* XCRemoteSwiftPackageReference "GoogleSignIn-iOS" */;
+			productName = GoogleSignIn;
+		};
+		13DCFEA32EBA7EFD00317405 /* GoogleSignInSwift */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 13DCFEA02EBA7EFD00317405 /* XCRemoteSwiftPackageReference "GoogleSignIn-iOS" */;
+			productName = GoogleSignInSwift;
+		};
+		13DCFF982EBDFCB200317405 /* ChessboardKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 13DCFF972EBDFCB200317405 /* XCRemoteSwiftPackageReference "ChessboardKit" */;
+			productName = ChessboardKit;
+		};
+		13E41E092EBFFB2400C8A585 /* Neumorphic */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 13E41E082EBFFB2400C8A585 /* XCRemoteSwiftPackageReference "neumorphic" */;
+			productName = Neumorphic;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 138B68B02EBA6AE000E1DEDB /* Project object */;
+}
