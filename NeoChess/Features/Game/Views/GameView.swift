@@ -22,9 +22,6 @@ struct GameView: View {
     @State private var gameSession: GameSession?
     @State private var isLoading = true
     
-    // Timer per aggiornare l'UI ogni secondo (solo visuale, non tocca Firebase)
-    @State private var timerTick = 0
-    
     // Navigation coordinator
     @StateObject private var navigationCoordinator = GameNavigationCoordinator()
     
@@ -75,20 +72,12 @@ struct GameView: View {
         .task {
             if mockGame == nil {
                 await loadGame()
-                // Load game state in ViewModel
+                // Load game state in ViewModel (timer is started inside loadGame)
                 gameViewModel.loadGame()
             }
         }
-        .onAppear {
-            // Start server time synchronization (crucial for accurate timer)
-            let timerService = GameTimerService()
-            timerService.startServerTimeSync()
-            
-            // Start UI timer for smooth countdown display
-            startUITimer()
-        }
         .onDisappear {
-            // Cleanup ViewModel listeners (use Task for main actor context)
+            // Cleanup ViewModel listeners and stop timer
             Task { @MainActor in
                 gameViewModel.cleanup()
             }
@@ -310,9 +299,10 @@ struct GameView: View {
         }
     }
     
-    private func formatTime(_ seconds: Int) -> String {
-        let mins = seconds / 60
-        let secs = seconds % 60
+    private func formatTime(_ seconds: Double) -> String {
+        let totalSeconds = Int(ceil(seconds)) // Round up to show full seconds
+        let mins = totalSeconds / 60
+        let secs = totalSeconds % 60
         return String(format: "%d:%02d", mins, secs)
     }
     
@@ -338,111 +328,23 @@ struct GameView: View {
     
     /// Calculate player's remaining time using client-side formula
     /// Called every 100ms for smooth countdown
-    private func playerTime(game: GameSession) -> Int {
-        // Force UI refresh on timer tick
-        _ = timerTick
-        
+    private func playerTime(game: GameSession) -> Double {
         guard let userId = authService.currentUser?.uid else {
-            return game.whiteTimeRemaining
+            return gameViewModel.timer.whiteTime
         }
         
         let isWhite = game.whitePlayer.id == userId
-        let baseTime = isWhite ? game.whiteTimeRemaining : game.blackTimeRemaining
-        
-        // If game not active, show stored time
-        guard game.status == .active else {
-            return baseTime
-        }
-        
-        // Determine if it's my turn
-        let isMyTurn = (isWhite && game.currentTurn == .white) || 
-                       (!isWhite && game.currentTurn == .black)
-        
-        // Use timer service to calculate with server offset
-        let timerService = GameTimerService()
-        let lastMoveTime = game.lastMoveAt ?? game.createdAt
-        
-        return timerService.calculateTimeRemaining(
-            timeRemaining: baseTime,
-            lastMoveAt: lastMoveTime,
-            currentTurn: isMyTurn
-        )
+        return isWhite ? gameViewModel.timer.whiteTime : gameViewModel.timer.blackTime
     }
     
-    /// Calculate opponent's remaining time using client-side formula
-    private func opponentTime(game: GameSession) -> Int {
-        // Force UI refresh on timer tick
-        _ = timerTick
-        
+    /// Calculate opponent's remaining time
+    private func opponentTime(game: GameSession) -> Double {
         guard let userId = authService.currentUser?.uid else {
-            return game.blackTimeRemaining
+            return gameViewModel.timer.blackTime
         }
         
         let isWhite = game.whitePlayer.id == userId
-        let baseTime = isWhite ? game.blackTimeRemaining : game.whiteTimeRemaining
-        
-        // If game not active, show stored time
-        guard game.status == .active else {
-            return baseTime
-        }
-        
-        // Determine if it's opponent's turn
-        let isOpponentTurn = (isWhite && game.currentTurn == .black) || 
-                             (!isWhite && game.currentTurn == .white)
-        
-        // Use timer service to calculate with server offset
-        let timerService = GameTimerService()
-        let lastMoveTime = game.lastMoveAt ?? game.createdAt
-        
-        return timerService.calculateTimeRemaining(
-            timeRemaining: baseTime,
-            lastMoveAt: lastMoveTime,
-            currentTurn: isOpponentTurn
-        )
-    }
-    
-    // MARK: - UI Timer (100ms for smooth display)
-    
-    private func startUITimer() {
-        // Use 100ms interval for smooth countdown (like Stack Overflow example)
-        Timer.scheduledTimer(withTimeInterval: 0.1, repeats: true) { _ in
-            // Increment tick to force UI refresh
-            timerTick += 1
-            
-            // Check for timeout when timer reaches zero
-            if let game = mockGame ?? gameSession, game.status == .active {
-                Task { @MainActor in
-                    await checkTimeoutIfNeeded(game: game)
-                }
-            }
-        }
-    }
-    
-    /// Check if client-side timer has reached zero, then validate on server
-    private func checkTimeoutIfNeeded(game: GameSession) async {
-        guard let gameId = game.id, let userId = authService.currentUser?.uid else { return }
-        
-        let isWhite = game.whitePlayer.id == userId
-        let isMyTurn = (isWhite && game.currentTurn == .white) || 
-                       (!isWhite && game.currentTurn == .black)
-        
-        // Only check timeout if it's the current player's turn
-        guard isMyTurn else { return }
-        
-        // Get the current player's time
-        let currentTime = playerTime(game: game)
-        
-        // Client detected timeout - validate on server
-        if currentTime <= 0 {
-            print("⏱️ [CLIENT] Timeout detected locally, validating on server...")
-            
-            let timerService = GameTimerService()
-            do {
-                try await timerService.validateTimeout(gameId: gameId)
-            } catch {
-                print("❌ [TIMER] Error validating timeout: \(error.localizedDescription)")
-            }
-        }
+        return isWhite ? gameViewModel.timer.blackTime : gameViewModel.timer.whiteTime
     }
 
     
@@ -523,7 +425,7 @@ struct GameView: View {
         }
     }
     
-    private func timerView(time: Int, isActive: Bool) -> some View {
+    private func timerView(time: Double, isActive: Bool) -> some View {
         let isLowTime = time < 30
         
         return Text(formatTime(time))

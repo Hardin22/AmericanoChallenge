@@ -18,8 +18,8 @@ struct GameSession: Identifiable, Codable {
     var currentTurn: PlayerColor
     var fen: String // Chess position in FEN notation
     var moves: [String] // Array di mosse in notazione SAN (es: ["e4", "e5", "Nf3"])
-    var whiteTimeRemaining: Int // seconds
-    var blackTimeRemaining: Int // seconds
+    var whiteTimeRemaining: Double // seconds with decimal precision
+    var blackTimeRemaining: Double // seconds with decimal precision
     let createdAt: Date
     var lastMoveAt: Date?
     
@@ -74,8 +74,8 @@ struct GameSession: Identifiable, Codable {
             currentTurn: .white,
             fen: initialFEN,
             moves: [],
-            whiteTimeRemaining: timeControl.minutes * 60,
-            blackTimeRemaining: timeControl.minutes * 60,
+            whiteTimeRemaining: Double(timeControl.minutes * 60),
+            blackTimeRemaining: Double(timeControl.minutes * 60),
             createdAt: Date(),
             lastMoveAt: nil,
             drawOffer: nil,

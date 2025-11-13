@@ -36,13 +36,20 @@ final class GameViewModel: ObservableObject {
     
     private let firestoreService = FirestoreService()
     private let gameActionService = GameActionService()
-    private let timerService = GameTimerService()
+    
+    // NEW: Simple timer service (replaces complex GameTimerService)
+    let timer = SimpleChessTimer()
     
     // MARK: - Initialization
     
     init(gameId: String, currentUserId: String) {
         self.gameId = gameId
         self.currentUserId = currentUserId
+        
+        // Subscribe to timer changes to trigger UI updates
+        timer.objectWillChange.sink { [weak self] _ in
+            self?.objectWillChange.send()
+        }.store(in: &cancellables)
     }
     
     deinit {
@@ -50,6 +57,11 @@ final class GameViewModel: ObservableObject {
         // La cleanup viene gestita tramite onDisappear in GameView
         gameListener?.remove()
         drawOfferTimer?.invalidate()
+        
+        // Stop timer
+        Task { @MainActor in
+            timer.stop()
+        }
     }
     
     // MARK: - Lifecycle
@@ -66,8 +78,17 @@ final class GameViewModel: ObservableObject {
                 if let game = game {
                     let previousDrawOffer = self.gameSession?.drawOffer
                     let previousResult = self.gameSession?.result
+                    let isFirstLoad = self.gameSession == nil
                     
                     self.gameSession = game
+                    
+                    // Start timer on first load
+                    if isFirstLoad {
+                        self.startTimer(with: game)
+                    } else {
+                        // Update timer with new game state
+                        self.timer.update(with: game)
+                    }
                     
                     // Gestisci draw offer changes
                     self.handleDrawOfferChange(
@@ -95,7 +116,35 @@ final class GameViewModel: ObservableObject {
         print("🧹 Cleaning up GameViewModel")
         gameListener?.remove()
         drawOfferTimer?.invalidate()
+        timer.stop()
         cancellables.removeAll()
+    }
+    
+    // MARK: - Timer Management
+    
+    private func startTimer(with game: GameSession) {
+        print("⏱️ Starting timer")
+        timer.start(with: game) { [weak self] winner in
+            // Handle timeout
+            Task { @MainActor in
+                await self?.handleTimeout(winner: winner)
+            }
+        }
+    }
+    
+    private func handleTimeout(winner: String) async {
+        print("⏰ Timeout detected! Winner: \(winner)")
+        
+        // Update game result in database
+        do {
+            try await firestoreService.updateGameResult(
+                gameId: gameId,
+                winner: winner,
+                reason: "timeout"
+            )
+        } catch {
+            print("❌ Failed to update timeout result: \(error)")
+        }
     }
     
     // MARK: - Draw Offer Actions
@@ -311,44 +360,31 @@ final class GameViewModel: ObservableObject {
         
         // Determina quale giocatore ha appena mosso (turno PRIMA della mossa)
         let playerWhoMoved: String = game.currentTurn == .white ? "white" : "black"
+        let playerColor: GameSession.PlayerColor = game.currentTurn
         
-        // Usa lastMoveAt se disponibile, altrimenti createdAt
-        let lastMoveTime = game.lastMoveAt ?? game.createdAt
-        
-        // IMPORTANTE: Usa il timer service per calcolare il tempo PRECISO con serverTimeOffset
-        // Questo evita il bug del "+1 secondo" causato da arrotondamenti e latenza
-        let isCurrentPlayerTurn = true // Sempre true perché stiamo salvando la mossa del giocatore corrente
-        let baseTime = playerWhoMoved == "white" ? game.whiteTimeRemaining : game.blackTimeRemaining
-        
-        let timeRemaining = timerService.calculateTimeRemaining(
-            timeRemaining: baseTime,
-            lastMoveAt: lastMoveTime,
-            currentTurn: isCurrentPlayerTurn
-        )
-        
-        print("⏱️ [SAVE MOVE] \(playerWhoMoved) time: \(baseTime)s in DB → \(timeRemaining)s calculated")
+        // Calcola il tempo attuale del giocatore usando il timer
+        let currentTime = timer.getCurrentTime(for: playerColor)
         
         // Estrai increment dal timeControl string (formato: "5+3" -> increment è 3)
-        let increment = extractIncrement(from: game.timeControl)
+        let increment = Double(extractIncrement(from: game.timeControl))
         
-        // Aggiorna la mossa
+        // Calcola il nuovo tempo: tempo attuale + increment
+        let newTimeRemaining = currentTime + increment
+        
+        print("⏱️ [SAVE MOVE] \(playerWhoMoved): \(String(format: "%.3f", currentTime))s + \(String(format: "%.3f", increment))s increment = \(String(format: "%.3f", newTimeRemaining))s")
+        
+        // Salva la mossa con il nuovo tempo
         let newTurn: GameSession.PlayerColor = isWhiteTurn ? .white : .black
-        try await firestoreService.addMove(
+        try await firestoreService.addMoveWithTime(
             gameId: gameId,
             move: san,
             newFen: newFen,
-            newTurn: newTurn
+            newTurn: newTurn,
+            playerWhoMoved: playerWhoMoved,
+            newTimeRemaining: newTimeRemaining
         )
         
-        // Aggiorna il tempo con increment
-        try await timerService.updateTimeAfterMove(
-            gameId: gameId,
-            playerColor: playerWhoMoved,
-            timeRemaining: timeRemaining,
-            increment: increment
-        )
-        
-        print("✅ Move \(san) saved: \(timeRemaining)s + \(increment)s increment = \(timeRemaining + increment)s")
+        print("✅ Move \(san) saved successfully")
     }
     
     /// Estrae il valore di increment dalla stringa timeControl (es: "5+3" -> 3)

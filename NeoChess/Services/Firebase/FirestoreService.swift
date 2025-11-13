@@ -496,4 +496,86 @@ final class FirestoreService {
             throw error
         }
     }
+    
+    /// Add move with time update (NEW: for SimpleChessTimer)
+    /// Updates ONLY the player who just moved (adds increment to their time)
+    func addMoveWithTime(
+        gameId: String,
+        move: String,
+        newFen: String,
+        newTurn: GameSession.PlayerColor,
+        playerWhoMoved: String, // "white" or "black"
+        newTimeRemaining: Double    // Time for player who moved (with increment, precise to milliseconds)
+    ) async throws {
+        print("📝⏱️ Adding move with time update to game: \(gameId)")
+        print("   Move: \(move)")
+        print("   Player who moved: \(playerWhoMoved)")
+        print("   New time remaining: \(String(format: "%.3f", newTimeRemaining))s")
+        
+        do {
+            try await db.runTransaction({ (transaction, errorPointer) -> Any? in
+                let gameRef = self.gamesCollection.document(gameId)
+                
+                let gameDocument: DocumentSnapshot
+                do {
+                    gameDocument = try transaction.getDocument(gameRef)
+                } catch let fetchError as NSError {
+                    errorPointer?.pointee = fetchError
+                    return nil
+                }
+                
+                // Get current moves array
+                var currentMoves = gameDocument.data()?["moves"] as? [String] ?? []
+                currentMoves.append(move)
+                
+                // Build update dictionary
+                var updates: [String: Any] = [
+                    "moves": currentMoves,
+                    "fen": newFen,
+                    "currentTurn": newTurn.rawValue,
+                    "lastMoveAt": FieldValue.serverTimestamp()
+                ]
+                
+                // Update ONLY the time for the player who moved
+                if playerWhoMoved == "white" {
+                    updates["whiteTimeRemaining"] = newTimeRemaining
+                } else {
+                    updates["blackTimeRemaining"] = newTimeRemaining
+                }
+                
+                transaction.updateData(updates, forDocument: gameRef)
+                
+                return nil
+            })
+            
+            print("✅ Move and time updated successfully")
+        } catch {
+            print("❌ Failed to add move with time: \(error)")
+            throw error
+        }
+    }
+    
+    /// Update game result (for timeout or other game endings)
+    func updateGameResult(
+        gameId: String,
+        winner: String,
+        reason: String
+    ) async throws {
+        print("🏁 Updating game result: \(gameId) - Winner: \(winner), Reason: \(reason)")
+        
+        let updates: [String: Any] = [
+            "status": "finished",
+            "winner": winner,
+            "result": [
+                "type": "win",
+                "reason": reason,
+                "winner": winner,  // CRITICAL: Must include winner in result for message()
+                "timestamp": Date()  // Use Date() instead of serverTimestamp to avoid null decoding error
+            ]
+        ]
+        
+        try await gamesCollection.document(gameId).updateData(updates)
+        print("✅ Game result updated successfully")
+    }
 }
+
