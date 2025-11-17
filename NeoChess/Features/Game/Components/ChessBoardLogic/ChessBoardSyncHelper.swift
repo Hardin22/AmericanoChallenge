@@ -72,7 +72,8 @@ struct ChessBoardSyncHelper {
         from moves: [String],
         moveHistory: inout [MoveRecord],
         lastSyncedMoveCount: inout Int,
-        remoteFen: String
+        remoteFen: String,
+        onHistoryUpdated: (() -> Void)? = nil
     ) {
         // Se l'array è vuoto, svuota la history
         guard !moves.isEmpty else {
@@ -126,5 +127,8 @@ struct ChessBoardSyncHelper {
         
         // Aggiorna il contatore
         lastSyncedMoveCount = moves.count
+        
+        // Notifica che la history è stata aggiornata (per checkGameEnd)
+        onHistoryUpdated?()
     }
 }

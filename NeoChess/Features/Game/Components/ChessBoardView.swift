@@ -160,7 +160,12 @@ struct ChessBoardView: View {
                 from: newMoves,
                 moveHistory: &moveHistory,
                 lastSyncedMoveCount: &lastSyncedMoveCount,
-                remoteFen: remoteFen
+                remoteFen: remoteFen,
+                onHistoryUpdated: {
+                    // CRITICO: checkGameEnd viene chiamato DOPO che moveHistory è aggiornato
+                    // Questo garantisce che la threefold repetition venga rilevata al momento giusto
+                    checkGameEnd()
+                }
             )
         }
     }
@@ -244,8 +249,8 @@ struct ChessBoardView: View {
         // Notifica GameView della mossa completata con SAN, FEN e turno
         onMoveMade?(san, newFEN, nextIsWhiteTurn)
         
-        // RILEVAMENTO FINE PARTITA: Controlla checkmate o stalemate
-        checkGameEnd()
+        // NOTA: checkGameEnd() viene chiamato DOPO che moveHistory è aggiornato
+        // (vedi onChange(of: remoteMoves) più sotto)
     }
     
     

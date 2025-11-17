@@ -189,29 +189,39 @@ struct GameEndDetectionHelper {
     /// Controlla se c'è ripetizione tripla della posizione
     private static func hasThreefoldRepetition(currentFen: String, moveHistory: [MoveRecord]) -> Bool {
         // Estrae solo la parte della posizione dal FEN (ignora mosse e contatori)
-        let currentPosition = currentFen.split(separator: " ").first ?? ""
+        let currentPosition = currentFen.split(separator: " ").prefix(4).joined(separator: " ")
         
-        // Conta quante volte appare questa posizione nella history
+        // Conta quante volte questa posizione appare nella history
+        // La posizione corrente NON è ancora nella history, quindi:
+        // - Se appare 2 volte in history + 1 volta corrente = 3 ripetizioni totali
         var count = 0
         
+        // Controlla tutte le posizioni nella history
         for record in moveHistory {
+            // Controlla la posizione dopo la mossa del bianco
             if let fenAfterWhite = record.fenAfterWhite {
-                let position = fenAfterWhite.split(separator: " ").first ?? ""
+                let position = fenAfterWhite.split(separator: " ").prefix(4).joined(separator: " ")
                 if position == currentPosition {
                     count += 1
                 }
             }
             
+            // Controlla la posizione dopo la mossa del nero (se esiste)
             if let fenAfterBlack = record.fenAfterBlack {
-                let position = fenAfterBlack.split(separator: " ").first ?? ""
+                let position = fenAfterBlack.split(separator: " ").prefix(4).joined(separator: " ")
                 if position == currentPosition {
                     count += 1
                 }
             }
+            
+            // Early exit: se la posizione appare 2 volte in history + 1 corrente = 3 totali
+            if count >= 2 {
+                return true
+            }
         }
         
-        // Ripetizione tripla se appare 3 o più volte
-        return count >= 3
+        // Ripetizione tripla se appare almeno 2 volte in history (+ 1 corrente = 3)
+        return false
     }
     
     /// Estrae i pezzi dal FEN
